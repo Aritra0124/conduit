@@ -1,4 +1,21 @@
 services:
+  aws-emulator:
+    # local aws env using floci
+    image: floci/floci:latest
+    container_name: conduit-floci
+    ports:
+      - "4566:4566"  # Exposes AWS endpoint on standard port
+    environment:
+      - FLOCI_SERVICES=ecr,ecs,iam
+
+  # Local Docker Registry for image storage
+  local-registry:
+    image: registry:2
+    container_name: conduit-registry
+    ports:
+      - "5000:5000"
+
+  # rust application
   rust_app:
     container_name: rust_conduit
     build:
